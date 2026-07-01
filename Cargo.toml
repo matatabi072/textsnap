@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/textsnap_core",
+    "crates/textsnap_cli",
+    "crates/textsnap_engine_stub",
+    "crates/textsnap_engine_onnx",
+    "crates/textsnap_msplugin",
+    "crates/textsnap_gui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["matatabi072 <matatabi072@users.noreply.github.com>"]
+repository = "https://github.com/matatabi072/textsnap"
+homepage = "https://github.com/matatabi072/textsnap"
+
+# 単一exe・最小サイズ向け最適化（captureswift と同方針）
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

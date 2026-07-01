@@ -1,0 +1,31 @@
+[package]
+name = "textsnap_engine_onnx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "TextSnap ONNX sidecar engine: DBNet detection + Japan PP-OCRv4 recognition, vertical text supported"
+
+[[bin]]
+name = "textsnap-engine-onnx"
+path = "src/main.rs"
+
+[dependencies]
+textsnap_core = { path = "../textsnap_core" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp"] }
+serde_json = "1"
+# ort 2.x の "ndarray" feature が同じ ndarray を再エクスポートしているが、
+# ローカルの可読性のため明示。バージョンは ort と同じ系列に揃える。
+ndarray = "0.16"
+# DBNet 検出の後処理（連結成分）用
+imageproc = "0.25"
+
+# ort 2.x の load-dynamic を使う：
+# - コンパイル時には onnxruntime のリンクをしない（MinGWでMSVC版をリンクする無理を回避）
+# - 実行時に libloading で onnxruntime.dll を解決する（ORT_DYLIB_PATH 環境変数 or
+#   実行ファイル近辺の既定探索）
+[dependencies.ort]
+version = "=2.0.0-rc.10"
+default-features = false
+features = ["load-dynamic", "ndarray"]

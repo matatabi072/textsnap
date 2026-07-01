@@ -1,0 +1,34 @@
+/target
+Cargo.lock
+*.rs.bk
+.DS_Store
+Thumbs.db
+
+# アプリのローカルデータ（ポータブル設定・辞書等）
+textsnap.settings.json
+textsnap.dict.json
+textsnap-cloud.config.json
+
+# ONNXパック（別配布のため公開リポジトリには含めない）
+/engines/
+/target/release/engines/
+onnxruntime.dll
+*.onnx
+japan_dict.txt
+ppocr_keys_v1.txt
+
+# 認証情報・サイドカー成果物
+*.token
+*.tokens
+*.client
+*.state.json
+*.config.json
+sync/
+
+# 非公開ドキュメント（リポジトリ外運用が原則。念のため除外）
+/private/
+*_非公開.md
+*_private.md
+
+# 一時的なテスト画像
+/test_images/

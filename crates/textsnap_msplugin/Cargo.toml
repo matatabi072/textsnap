@@ -1,0 +1,17 @@
+[package]
+name = "textsnap_msplugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "TextSnap as a Multi-Screenshot plugin (stdio JSON-RPC processor, kind=processor)"
+
+[[bin]]
+name = "textsnap-ocr"
+path = "src/main.rs"
+
+[dependencies]
+textsnap_core = { path = "../textsnap_core" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp"] }
+serde_json = "1"
