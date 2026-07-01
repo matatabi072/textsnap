@@ -1,7 +1,7 @@
 //! TextSnap core.
 //!
 //! 全エンジンが従う契約（OcrEngine trait と OcrResult スキーマ）と、
-//! OS内包バックエンドの実装を提供する。GUI/CLI/プラグインはこのcrateの
+//! OS内包バックエンドの実装を提供する。GUI/CLI はこのcrateの
 //! 薄いラッパーとして実装する想定。
 
 pub mod engines;

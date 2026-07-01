@@ -1,7 +1,7 @@
 //! TextSnap GUI — 単体OCRツール。
 //!
 //! 画像投入 → OCR → 行ごとに修正 → 補正辞書に蓄積、というループを GUI で回す。
-//! `textsnap_core` を直接呼び、CLI/プラグインと OCR ロジックを完全共有する。
+//! `textsnap_core` を直接呼び、CLI と OCR ロジックを完全共有する。
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 

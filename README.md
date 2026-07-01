@@ -7,24 +7,21 @@ Windows OCR API を基本エンジンとし、必要に応じて ONNX の日本�
 ## 特徴
 
 - **完全オフライン**：既定構成ではネットワーク送信ゼロ。画像はローカルでのみ処理
-- **超軽量**：本体 CLI は 1MB 未満、GUI でも 3.5MB
+- **超軽量**：本体 CLI は 1MB 未満、GUI でも 4MB 弱
 - **高精度オプション**：ONNX パック（別配布）を追加すると DBNet 検出 + Japan 特化 rec で精度向上
 - **縦書き対応**：単一列の縦書き日本語を自動判定・回転して認識
 - **統合モード**：Windows OCR と ONNX を並走させて重複除去（カバレッジ最大化）
 - **補正辞書**：GUI で誤認識を修正して保存 → 次回から自動補正
-- **マルチスクリーンショット連携**：`multiscreenshot` プラグインとして組み込める
 
 ## 構成
 
 ```
 [軽量版] （基本配布）                    [ONNX パック] （高精度オプション・別配布）
 ├── textsnap.exe          CLI            ├── textsnap-engine-onnx.exe   高精度エンジン
-├── textsnap-gui.exe      GUI            ├── onnxruntime.dll             ONNX Runtime
-├── textsnap-ocr.exe      マルチスクショ ├── det.onnx                    DBNet 検出モデル
-│                          プラグイン     ├── rec.onnx                    Japan 認識モデル
-└── plugins/                              └── dict.txt                    日本語文字辞書
-    └── textsnap-ocr/
-        └── manifest.json
+└── textsnap-gui.exe      GUI            ├── onnxruntime.dll             ONNX Runtime
+                                          ├── det.onnx                    DBNet 検出モデル
+                                          ├── rec.onnx                    Japan 認識モデル
+                                          └── dict.txt                    日本語文字辞書
 ```
 
 **軽量版だけでも動きます**（Windows OCR API のみ）。より高い精度が欲しい場合に ONNX パックを engines/ に展開してください。
@@ -112,9 +109,9 @@ textsnap --web-services
 
 より高い精度が必要な場合、GUI の「高精度OCR…」ボタン、または CLI の `--web-services` で外部 Web サービスへの案内が表示されます。
 
-## マルチスクリーンショット連携
+## サイドカーエンジンの拡張
 
-TextSnap は [multiscreenshot](https://github.com/matatabi072/multiscreenshot) の processor プラグインとして動作します。`textsnap-ocr.exe` を `multiscreenshot/plugins/textsnap-ocr/` に配置し、`multiscreenshot.exe --plugins` で認識されれば連携完了です。詳細は [docs/plugin-contract.md](docs/plugin-contract.md) を参照。
+TextSnap の OCR エンジンはサイドカー方式で差し替え可能です。第三者が別のOCRエンジンを追加したい場合は [docs/sidecar-contract.md](docs/sidecar-contract.md) を参照してください。
 
 ## ビルド（開発者向け）
 
@@ -122,7 +119,7 @@ TextSnap は [multiscreenshot](https://github.com/matatabi072/multiscreenshot) �
 # 前提: Rust 1.75+、Windows x64（MSVCまたは GNU toolchain）
 cargo build --release
 
-# 出力: target/release/textsnap.exe / textsnap-gui.exe / textsnap-ocr.exe /
+# 出力: target/release/textsnap.exe / textsnap-gui.exe /
 #       textsnap-engine-onnx.exe / textsnap-engine-stub.exe
 ```
 

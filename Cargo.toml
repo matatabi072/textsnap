@@ -5,7 +5,6 @@ members = [
     "crates/textsnap_cli",
     "crates/textsnap_engine_stub",
     "crates/textsnap_engine_onnx",
-    "crates/textsnap_msplugin",
     "crates/textsnap_gui",
 ]
 
